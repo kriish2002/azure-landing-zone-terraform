@@ -23,6 +23,11 @@ variable "retention_in_days" {
   description = "Workspace data retention in days (30 to 730)"
   type        = number
   default     = 30
+
+  validation {
+    condition     = var.retention_in_days >= 30 && var.retention_in_days <= 730 && floor(var.retention_in_days) == var.retention_in_days
+    error_message = "Retention must be a whole number between 30 and 730 days."
+  }
 }
 
 variable "solutions" {
